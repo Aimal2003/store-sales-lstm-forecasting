@@ -1,0 +1,303 @@
+{
+  "dataset": {
+    "file": "stores_sales_forecasting.csv",
+    "raw_rows": 2121,
+    "raw_cols": 21,
+    "weekly_points": 208,
+    "date_start": "2014-01-12",
+    "date_end": "2017-12-31",
+    "weekly_mean_usd": 3567.31,
+    "weekly_std_usd": 2805.03
+  },
+  "split_info": {
+    "total_weeks": 208,
+    "train_weeks": 145,
+    "val_weeks": 31,
+    "test_weeks": 32,
+    "train_sequences": 137,
+    "val_sequences": 31,
+    "test_sequences": 32,
+    "train_date_range": "2014-01-12 to 2016-10-16",
+    "val_date_range": "2016-10-23 to 2017-05-21",
+    "test_date_range": "2017-05-28 to 2017-12-31"
+  },
+  "config_a": {
+    "params": {
+      "name": "Config A: Single-Layer LSTM",
+      "short_name": "Config A (1-Layer, W=8)",
+      "hidden_dims": [
+        32
+      ],
+      "window": 8,
+      "dropout": 0.0,
+      "lr": 0.005,
+      "epochs": 140,
+      "batch_size": 16
+    },
+    "val_metrics": {
+      "MAE": 1915.63,
+      "MSE": 7147571.29,
+      "RMSE": 2673.49
+    },
+    "test_metrics": {
+      "MAE": 2690.86,
+      "MSE": 12957436.47,
+      "RMSE": 3599.64
+    }
+  },
+  "config_b": {
+    "params": {
+      "name": "Config B: Stacked 2-Layer LSTM + Dropout",
+      "short_name": "Config B (2-Layer, W=12)",
+      "hidden_dims": [
+        48,
+        24
+      ],
+      "window": 12,
+      "dropout": 0.15,
+      "lr": 0.004,
+      "epochs": 160,
+      "batch_size": 16
+    },
+    "val_metrics": {
+      "MAE": 2064.42,
+      "MSE": 7673475.66,
+      "RMSE": 2770.1
+    },
+    "test_metrics": {
+      "MAE": 2567.15,
+      "MSE": 12734889.39,
+      "RMSE": 3568.6
+    }
+  },
+  "winner": "Config A",
+  "winner_name": "Config A: Single-Layer LSTM",
+  "test_predictions": [
+    {
+      "date": "2017-05-28",
+      "actual": 1684.1,
+      "pred_config_a": 4196.03,
+      "pred_config_b": 3002.12
+    },
+    {
+      "date": "2017-06-04",
+      "actual": 3189.6,
+      "pred_config_a": 3090.06,
+      "pred_config_b": 2643.61
+    },
+    {
+      "date": "2017-06-11",
+      "actual": 2604.89,
+      "pred_config_a": 3471.84,
+      "pred_config_b": 3024.54
+    },
+    {
+      "date": "2017-06-18",
+      "actual": 5614.86,
+      "pred_config_a": 3201.13,
+      "pred_config_b": 3422.83
+    },
+    {
+      "date": "2017-06-25",
+      "actual": 3534.22,
+      "pred_config_a": 3008.25,
+      "pred_config_b": 4312.39
+    },
+    {
+      "date": "2017-07-02",
+      "actual": 4604.9,
+      "pred_config_a": 2800.44,
+      "pred_config_b": 4494.96
+    },
+    {
+      "date": "2017-07-09",
+      "actual": 2807.84,
+      "pred_config_a": 4795.5,
+      "pred_config_b": 4555.1
+    },
+    {
+      "date": "2017-07-16",
+      "actual": 2963.55,
+      "pred_config_a": 4446.65,
+      "pred_config_b": 4152.13
+    },
+    {
+      "date": "2017-07-23",
+      "actual": 4442.24,
+      "pred_config_a": 3978.12,
+      "pred_config_b": 3883.37
+    },
+    {
+      "date": "2017-07-30",
+      "actual": 1562.43,
+      "pred_config_a": 3296.98,
+      "pred_config_b": 4044.94
+    },
+    {
+      "date": "2017-08-06",
+      "actual": 505.43,
+      "pred_config_a": 3431.14,
+      "pred_config_b": 3878.34
+    },
+    {
+      "date": "2017-08-13",
+      "actual": 2670.69,
+      "pred_config_a": 2597.77,
+      "pred_config_b": 3587.11
+    },
+    {
+      "date": "2017-08-20",
+      "actual": 5592.79,
+      "pred_config_a": 2095.64,
+      "pred_config_b": 3642.17
+    },
+    {
+      "date": "2017-08-27",
+      "actual": 4854.59,
+      "pred_config_a": 2135.5,
+      "pred_config_b": 4319.27
+    },
+    {
+      "date": "2017-09-03",
+      "actual": 5900.24,
+      "pred_config_a": 4621.08,
+      "pred_config_b": 4825.69
+    },
+    {
+      "date": "2017-09-10",
+      "actual": 6038.82,
+      "pred_config_a": 5724.9,
+      "pred_config_b": 4987.14
+    },
+    {
+      "date": "2017-09-17",
+      "actual": 8620.54,
+      "pred_config_a": 5855.26,
+      "pred_config_b": 4284.01
+    },
+    {
+      "date": "2017-09-24",
+      "actual": 8494.12,
+      "pred_config_a": 6365.58,
+      "pred_config_b": 4659.91
+    },
+    {
+      "date": "2017-10-01",
+      "actual": 2389.58,
+      "pred_config_a": 8791.51,
+      "pred_config_b": 4811.81
+    },
+    {
+      "date": "2017-10-08",
+      "actual": 4619.61,
+      "pred_config_a": 4872.62,
+      "pred_config_b": 3711.34
+    },
+    {
+      "date": "2017-10-15",
+      "actual": 6753.49,
+      "pred_config_a": 1655.21,
+      "pred_config_b": 3986.68
+    },
+    {
+      "date": "2017-10-22",
+      "actual": 5757.6,
+      "pred_config_a": 0.0,
+      "pred_config_b": 4938.93
+    },
+    {
+      "date": "2017-10-29",
+      "actual": 2891.85,
+      "pred_config_a": 0.0,
+      "pred_config_b": 5027.07
+    },
+    {
+      "date": "2017-11-05",
+      "actual": 8570.84,
+      "pred_config_a": 7880.44,
+      "pred_config_b": 3045.43
+    },
+    {
+      "date": "2017-11-12",
+      "actual": 6318.57,
+      "pred_config_a": 3616.78,
+      "pred_config_b": 2482.97
+    },
+    {
+      "date": "2017-11-19",
+      "actual": 7207.64,
+      "pred_config_a": 816.75,
+      "pred_config_b": 2820.6
+    },
+    {
+      "date": "2017-11-26",
+      "actual": 6914.9,
+      "pred_config_a": 5666.48,
+      "pred_config_b": 2835.91
+    },
+    {
+      "date": "2017-12-03",
+      "actual": 16008.17,
+      "pred_config_a": 5024.68,
+      "pred_config_b": 2785.94
+    },
+    {
+      "date": "2017-12-10",
+      "actual": 8794.4,
+      "pred_config_a": 1963.12,
+      "pred_config_b": 2692.44
+    },
+    {
+      "date": "2017-12-17",
+      "actual": 4639.82,
+      "pred_config_a": 3633.17,
+      "pred_config_b": 3889.09
+    },
+    {
+      "date": "2017-12-24",
+      "actual": 7274.04,
+      "pred_config_a": 4370.81,
+      "pred_config_b": 3363.86
+    },
+    {
+      "date": "2017-12-31",
+      "actual": 4037.56,
+      "pred_config_a": 682.74,
+      "pred_config_b": 1165.46
+    }
+  ],
+  "future_8w_forecast": [
+    {
+      "date": "2018-01-07",
+      "predicted_sales_usd": 0.0
+    },
+    {
+      "date": "2018-01-14",
+      "predicted_sales_usd": 3195.77
+    },
+    {
+      "date": "2018-01-21",
+      "predicted_sales_usd": 6972.8
+    },
+    {
+      "date": "2018-01-28",
+      "predicted_sales_usd": 2625.58
+    },
+    {
+      "date": "2018-02-04",
+      "predicted_sales_usd": 0.0
+    },
+    {
+      "date": "2018-02-11",
+      "predicted_sales_usd": 7683.49
+    },
+    {
+      "date": "2018-02-18",
+      "predicted_sales_usd": 2129.88
+    },
+    {
+      "date": "2018-02-25",
+      "predicted_sales_usd": 3905.14
+    }
+  ]
+}
